@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A responsive Pomodoro Timer with custom focus settings, daily progress, and built-in Web Audio alarms."
+    />
+    <title>Pomodoro Timer</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="phase-work">
+    <main class="app-shell">
+      <header class="topbar card">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">🍅</div>
+          <div>
+            <p class="eyebrow">Focus ritual</p>
+            <h1>Pomodoro Timer</h1>
+          </div>
+        </div>
+
+        <label class="toggle" for="sound-toggle">
+          <span>Sound</span>
+          <input id="sound-toggle" type="checkbox" checked />
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+        </label>
+      </header>
+
+      <section class="content-grid">
+        <section class="card timer-card">
+          <div class="status-row" aria-live="polite">
+            <div class="pill">
+              <span class="pill-label">Current phase</span>
+              <strong id="phase-indicator">Work</strong>
+            </div>
+            <div class="pill">
+              <span class="pill-label">Completed today</span>
+              <strong><span id="today-count">0</span> pomodoros</strong>
+            </div>
+          </div>
+
+          <div class="phase-copy">
+            <p class="eyebrow" id="phase-kicker">Work session</p>
+            <h2 id="phase-headline">Lock in on one important task.</h2>
+            <p id="phase-description">
+              Stay focused for a deep work sprint, then recharge with a well-timed break.
+            </p>
+          </div>
+
+          <div class="timer-ring" id="timer-ring" role="presentation">
+            <div class="timer-ring-inner">
+              <p class="timer-caption">Time remaining</p>
+              <div class="timer-display" id="timer-display" aria-live="polite">25:00</div>
+              <p class="timer-subtext" id="timer-subtext">25 minute focus block</p>
+            </div>
+          </div>
+
+          <div class="controls" aria-label="Timer controls">
+            <button class="button button-primary" id="start-pause-btn" type="button">Start</button>
+            <button class="button button-secondary" id="reset-btn" type="button">Reset</button>
+            <button class="button button-secondary" id="skip-btn" type="button">Skip</button>
+          </div>
+
+          <div class="session-footer">
+            <p id="next-phase-preview">Next up: Short Break</p>
+            <p class="helper-text">Settings save automatically and apply immediately.</p>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card stats-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Today</p>
+                <h2>Daily progress</h2>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <article class="stat">
+                <span class="stat-label">Current phase</span>
+                <strong class="stat-value" id="phase-stat">Work</strong>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Completed</span>
+                <strong class="stat-value"><span id="completed-stat">0</span></strong>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Work duration</span>
+                <strong class="stat-value"><span id="work-stat">25</span> min</strong>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Long break cadence</span>
+                <strong class="stat-value">Every <span id="interval-stat">4</span></strong>
+              </article>
+            </div>
+          </section>
+
+          <section class="card settings-card">
+            <div class="card-heading">
+              <div>
+                <p class="eyebrow">Preferences</p>
+                <h2>Custom settings</h2>
+              </div>
+            </div>
+
+            <form class="settings-form" id="settings-form">
+              <label class="field">
+                <span>Work time</span>
+                <input id="work-duration" name="workDuration" type="number" min="1" max="60" inputmode="numeric" />
+              </label>
+
+              <label class="field">
+                <span>Short break</span>
+                <input
+                  id="short-break-duration"
+                  name="shortBreakDuration"
+                  type="number"
+                  min="1"
+                  max="30"
+                  inputmode="numeric"
+                />
+              </label>
+
+              <label class="field">
+                <span>Long break</span>
+                <input
+                  id="long-break-duration"
+                  name="longBreakDuration"
+                  type="number"
+                  min="1"
+                  max="60"
+                  inputmode="numeric"
+                />
+              </label>
+
+              <label class="field">
+                <span>Long break interval</span>
+                <input
+                  id="long-break-interval"
+                  name="longBreakInterval"
+                  type="number"
+                  min="2"
+                  max="10"
+                  inputmode="numeric"
+                />
+              </label>
+            </form>
+
+            <p class="helper-text">
+              Change any duration to instantly refresh the current phase. Your daily completed count resets automatically each new day.
+            </p>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
